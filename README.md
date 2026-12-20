@@ -9,6 +9,7 @@ Claude Code などの AI コーディングエージェント向けに最適化�
 | スキル名 | 説明 | ライセンス |
 |---|---|---|
 | [`claudecodecost-2-copilot-aicredit`](skills/claudecodecost-2-copilot-aicredit/SKILL.md) | トークン使用量をGitHub Copilotのモデル別料金表に基づいてUSD金額およびAI creditsに計算・変換するスキル | MIT |
+| [`java-test-coverage-review`](skills/java-test-coverage-review/SKILL.md) | Javaのテストコード（JUnit等）の網羅性をmermaidフローチャートとC0/C1/C2の色分け一覧表でレビューしやすくし、VSCodeで開けるリンク付きMarkdownレポートを生成するスキル | MIT |
 
 ---
 
@@ -56,6 +57,25 @@ gh skill install . claudecodecost-2-copilot-aicredit --from-local --agent claude
   - Long Context（長いコンテキスト > 272K または > 200K）の自動しきい値判定
   - キャッシュ書き込み単価の個別加算
   - コード補完（Code Completion）の無制限（課金対象外）仕様への対応
+
+### 2. `java-test-coverage-review`
+
+- **概要**:
+  Javaのテストコード（JUnit等）をレビューしやすくするためのスキル。テスト対象メソッドの条件分岐・ループ終了条件・境界値をmermaidフローチャートで可視化し、どのテストメソッドがC0（命令網羅）/C1（分岐網羅）/C2（条件網羅）のどこまでを担保しているかを赤・黄・水色・青で色分けして一覧化します。
+
+- **対象**:
+  Javaのテストメソッドのみ（他言語は対象外）。
+
+- **機能特徴**:
+  - テスト対象メソッド1つの制御フロー（分岐・ループ・境界値）をmermaid図で可視化
+  - C0/C1/C2の網羅状況を色分けした一覧表で表示
+  - null許容の引数に対するnull/正常値/一部欠損データのテストケースの有無を確認
+  - 戻り値・例外の最終チェックの確認
+  - 網羅不足箇所へのコメント出力
+  - VSCodeで直接開けるリンク付きMarkdownレポートの生成
+
+- **トリガー例**:
+  「テストコードのレビュー」「テストの網羅性」「C0 C1 C2」「分岐網羅」「境界値テスト」「mermaidで図にして」「Javaのテストをレビューして」などの依頼。
 
 ---
 
